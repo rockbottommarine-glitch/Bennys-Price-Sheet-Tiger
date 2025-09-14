@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benny's Parts Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .scroll-container {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 flex flex-col min-h-screen p-4 md:p-8">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-4xl bg-gray-800 rounded-3xl shadow-2xl p-6 md:p-10 flex flex-col h-full">
+
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row items-center justify-between mb-8">
+            <img src="Bennys.png" onerror="this.onerror=null; this.src='https://placehold.co/250x100/1F2937/FFFFFF?text=Benny%27s'" alt="Benny's Original Motor Works Logo" class="h-16 md:h-20 mb-4 md:mb-0 md:mr-6 object-contain flex-shrink-0">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white text-center tracking-tight leading-tight">
+                Parts Cost Calculator
+            </h1>
+            <img src="HavanaNights.png" onerror="this.onerror=null; this.src='https://placehold.co/250x100/1F2937/FFFFFF?text=Havana+Nights'" alt="Havana Nights Logo" class="h-16 md:h-20 mt-4 md:mt-0 md:ml-6 object-contain flex-shrink-0">
+        </header>
+
+        <!-- Parts List & Total Container -->
+        <div class="flex-grow overflow-y-auto scroll-container pr-2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Repair Parts -->
+                <div class="bg-gray-700 p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-purple-400">Repair Parts</h2>
+                    <ul class="space-y-3" id="repair-parts-list">
+                        <!-- Items will be populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Body Parts -->
+                <div class="bg-gray-700 p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-yellow-400">Body Parts</h2>
+                    <ul class="space-y-3" id="body-parts-list">
+                        <!-- Items will be populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Core Parts -->
+                <div class="bg-gray-700 p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-red-400">Core Parts</h2>
+                    <ul class="space-y-3" id="core-parts-list">
+                        <!-- Items will be populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Kits -->
+                <div class="bg-gray-700 p-6 rounded-2xl shadow-lg">
+                    <h2 class="text-2xl font-bold mb-4 text-blue-400">Kits</h2>
+                    <ul class="space-y-3" id="kits-list">
+                        <!-- Items will be populated by JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Section -->
+        <div class="sticky bottom-0 mt-8 p-4 bg-gray-700 rounded-2xl shadow-inner flex items-center justify-between">
+            <span class="text-3xl font-extrabold text-white">Total:</span>
+            <span id="total-cost" class="text-4xl font-extrabold text-green-400">$0.00</span>
+        </div>
+    </div>
+
+    <script>
+        const partsData = {
+            'repair-parts-list': [
+                { name: 'Oil Filter', price: 7.00 },
+                { name: 'Spark Plugs', price: 2.00 },
+                { name: 'Air Filter', price: 8.00 },
+                { name: 'Brake Pads', price: 18.00 },
+                { name: 'Brake Fluid', price: 18.00 },
+                { name: 'Tires', price: 80.00 },
+                { name: 'Coolant', price: 10.00 },
+                { name: 'Drive Belt', price: 22.00 },
+                { name: 'High Voltage Wiring', price: 40.00 },
+                { name: 'Fuel Filter', price: 9.00 },
+                { name: 'Transmission Fluid', price: 12.00 },
+                { name: 'Steering Fluid', price: 6.00 }
+            ],
+            'body-parts-list': [
+                { name: 'Vehicle Door', price: 80.00 },
+                { name: 'Vehicle Hood', price: 120.00 },
+                { name: 'Vehicle Trunk', price: 100.00 },
+                { name: 'Vehicle Wheel', price: 60.00 },
+                { name: 'Vehicle Window', price: 25.00 }
+            ],
+            'core-parts-list': [
+                { name: 'Alternator', price: 90.00 },
+                { name: 'Brakes', price: 60.00 },
+                { name: 'EV Battery', price: 400.00 },
+                { name: 'Electric Motor', price: 350.00 },
+                { name: 'Fuel Injector', price: 40.00 },
+                { name: 'Power Steering Pump', price: 80.00 },
+                { name: 'Radiator', price: 70.00 },
+                { name: 'Transmission', price: 600.00 }
+            ],
+            'kits-list': [
+                { name: 'Adv Repair Kit', price: 70.00 },
+                { name: 'Car Jack', price: 45.00 },
+                { name: 'Fuel Can', price: 10.00 },
+                { name: 'Jump Starter', price: 30.00 },
+                { name: 'Patch Kit', price: 25.00 },
+                { name: 'Repair Kit', price: 35.00 },
+                { name: 'Service Book', price: 5.00 },
+                { name: 'Tire Repair Kit', price: 12.00 },
+                { name: 'Vehicle Diagnostic Tool', price: 80.00 }
+            ]
+        };
+
+        function createPartItem(part) {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between';
+            li.innerHTML = `
+                <span class="text-sm md:text-base">${part.name}</span>
+                <div class="flex items-center space-x-2">
+                    <span class="text-sm md:text-base text-gray-400">$${part.price.toFixed(2)}</span>
+                    <input type="number" data-price="${part.price}" value="0" min="0" class="w-16 h-8 text-center rounded-lg bg-gray-600 border-none text-gray-100 quantity-input focus:ring-2 focus:ring-purple-500">
+                </div>
+            `;
+            return li;
+        }
+
+        function populatePartsLists() {
+            for (const listId in partsData) {
+                const list = document.getElementById(listId);
+                partsData[listId].forEach(part => {
+                    list.appendChild(createPartItem(part));
+                });
+            }
+        }
+
+        function calculateTotal() {
+            let total = 0;
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            quantityInputs.forEach(input => {
+                const quantity = parseInt(input.value);
+                const price = parseFloat(input.dataset.price);
+                if (!isNaN(quantity) && !isNaN(price) && quantity > 0) {
+                    total += quantity * price;
+                }
+            });
+            document.getElementById('total-cost').textContent = `$${total.toFixed(2)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populatePartsLists();
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', calculateTotal);
+            });
+        });
+    </script>
+</body>
+</html>
